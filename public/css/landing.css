@@ -1022,8 +1022,18 @@ body {
 }
 
 .input:focus {
-    outline: 2px solid #1d1d1f;
-    outline-offset: -1px;
+    outline: none;
+    border-color: #1d1d1f;
+}
+
+.lead-form :is(input, button, select, textarea):focus,
+.lead-form :is(input, button, select, textarea):focus-visible {
+    outline: none;
+}
+
+.input.is-invalid {
+    border-color: #d9a0a0;
+    background: #fbeeee;
 }
 
 .field-row {
@@ -1098,6 +1108,17 @@ body {
     border-color: #1d1d1f;
     background: #1d1d1f;
     color: #ffffff;
+}
+
+.custom-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 220px;
+}
+
+.custom-amount[hidden] {
+    display: none;
 }
 
 .consent {

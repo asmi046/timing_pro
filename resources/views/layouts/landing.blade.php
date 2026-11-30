@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Тайминг PRO — тайминг для ведущих за одну встречу')</title>
     <meta name="description" content="@yield('description', 'Собирайте тайминг свадьбы, юбилея или корпоратива вместе с заказчиком прямо на встрече — и отдавайте ему красивый PDF в тот же день.')">
 

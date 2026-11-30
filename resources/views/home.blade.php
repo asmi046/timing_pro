@@ -83,16 +83,16 @@
     <div id="ceremony" class="ceremony">
         <div class="ceremony-body">
             <span class="ceremony-badge">Только в Тайминг PRO</span>
-            <h2 class="ceremony-title">Речь для выездной церемонии.<br><span class="it">Из рассказа пары.</span></h2>
-            <p class="ceremony-text">Загрузите анкету или историю пары — конструктор соберёт задание для нейросети с полной драматургией церемонии. Добавьте свои фирменные фразы, и текст зазвучит вашим голосом, а не шаблоном.</p>
+            <h2 class="ceremony-title">Речь для выездной церемонии.<br><span class="it">Черновик за минуты — слово за вами.</span></h2>
+            <p class="ceremony-text">Загрузите анкету или рассказ пары — конструктор выстроит драматургию церемонии и соберёт подробное задание с вашим стилем. Вставляете его в любую нейросеть: ГигаЧат, Алису, DeepSeek — и получаете черновик. Дальше вы доводите текст своими словами и деталями, которые знаете только вы. Мы экономим часы, авторство остаётся за вами.</p>
             <div class="ceremony-quote">
                 <p class="it">«Они познакомились в очереди за кофе — и с тех пор делят всё, кроме последнего круассана.»</p>
-                <span>Фрагмент речи · пример</span>
+                <span>Фрагмент черновика · пример</span>
             </div>
             <ol class="ceremony-steps">
                 <li><span class="ceremony-steps-num">01</span><span class="ceremony-steps-text">Анкета или рассказ пары</span></li>
-                <li><span class="ceremony-steps-num">02</span><span class="ceremony-steps-text">Структура и ваш стиль</span></li>
-                <li><span class="ceremony-steps-num">03</span><span class="ceremony-steps-text">Готовая речь в тайминге</span></li>
+                <li><span class="ceremony-steps-num">02</span><span class="ceremony-steps-text">Задание для любой нейросети</span></li>
+                <li><span class="ceremony-steps-num">03</span><span class="ceremony-steps-text">Ваша правка — и речь в тайминге</span></li>
             </ol>
         </div>
         <div class="ceremony-media">
@@ -133,7 +133,7 @@
         <div class="feature-body">
             <span class="feature-num">03</span>
             <h2 class="feature-title">Красивый файл<br>для заказчика.</h2>
-            <p class="feature-text">PDF, PowerPoint или интерактивная страница — в одной из шести палитр, с вашим именем. Ваша библиотека и настройки в файл не попадают.</p>
+            <p class="feature-text">PDF — красиво и на компьютере, и в телефоне. Ещё PowerPoint или интерактивная страница — в одной из шести палитр, с вашим именем. Ваша библиотека и настройки в файл не попадают.</p>
         </div>
     </div>
 
@@ -281,10 +281,11 @@
                 <span>или сколько не жалко</span>
             </div>
             <ul class="price-list">
-                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Персональный файл с вашим именем и логотипом</li>
+                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Персональный файл с вашим именем и ссылкой на вашу соцсеть</li>
                 <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Базовая библиотека интерактивов из 5 рубрик</li>
-                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Инструкция и анкета для пары</li>
-                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>ИИ-помощник: речь для выездной церемонии</li>
+                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Своя программа: соберите структуру один раз — каждый следующий тайминг начнётся с неё</li>
+                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Подсказки и экскурсия по конструктору, анкета для пары</li>
+                <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>ИИ-помощник: черновик речи для выездной церемонии</li>
                 <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1D1D1F" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 9.5 7.2 13 14.5 5"></path></svg>Бесплатные обновления два раза в год</li>
             </ul>
             <div class="price-note">
@@ -305,7 +306,7 @@
             <input id="f-mail" name="email" type="email" placeholder="name@mail.ru" class="input" autocomplete="email">
             <label for="f-photo" class="file-label" data-file-label>
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D1D1F" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"></circle><path d="M11 7v8"></path><path d="M7 11h8"></path></svg>
-                Фото или логотип <span class="file-label-hint" data-file-hint>— необязательно</span>
+                Фото или логотип <span class="file-label-hint" data-file-hint>— появится внизу таймингов, необязательно</span>
             </label>
             <input id="f-photo" name="photo" type="file" accept="image/*" class="file-input">
             <fieldset class="pills-fieldset">
@@ -317,11 +318,15 @@
                     <button type="button" data-pill="1000" aria-pressed="false" class="pill">1 000 ₽</button>
                     <button type="button" data-pill="custom" aria-pressed="false" class="pill">Своя сумма</button>
                 </div>
+                <div class="custom-amount" data-custom-amount hidden>
+                    <label for="f-custom-amount" class="field-label">Сумма поддержки, ₽</label>
+                    <input id="f-custom-amount" name="custom_amount" type="number" min="1" step="1" value="100" class="input">
+                </div>
             </fieldset>
             <label class="consent"><input type="checkbox" data-consent>Согласен с политикой обработки персональных данных</label>
             <button type="submit" class="submit">Получить файл</button>
             <p class="form-message" data-form-message role="status"></p>
-            <p class="form-note">Имя и логотип попадут в ваш файл. Если выберете сумму, после формы откроется оплата. Файл придёт на почту в любом случае.</p>
+            <p class="form-note">Имя, телефон и соцсеть попадут в ваш файл. Если выберете сумму, после формы откроется оплата. Файл придёт на почту в любом случае.</p>
         </form>
     </div>
 </section>
@@ -332,8 +337,8 @@
     <div class="faq-grid">
         <div class="faq-item"><h3>Нужен ли интернет?</h3><p>Нет. Файл открывается в браузере и работает без сети. Интернет нужен только при первом сохранении в PowerPoint.</p></div>
         <div class="faq-item"><h3>На чём работать удобнее?</h3><p>На компьютере или ноутбуке. На планшете и телефоне файл откроется, но собирать удобнее на большом экране.</p></div>
-        <div class="faq-item"><h3>Где хранятся тайминги?</h3><p>В браузере на вашем компьютере. Каждый тайминг можно сохранить рабочим файлом и вернуться к нему через месяц.</p></div>
-        <div class="faq-item"><h3>Как работает «История любви»?</h3><p>Файл по анкете пары собирает задание для нейросети. Копируете его в чат, готовую речь вставляете обратно.</p></div>
+        <div class="faq-item"><h3>Где хранятся тайминги?</h3><p>В браузере на вашем компьютере: конструктор помнит текущий тайминг. Перед новой парой сохраните рабочий файл — так у вас будет архив всех таймингов, и к любому можно вернуться через месяц.</p></div>
+        <div class="faq-item"><h3>Как работает «История любви»?</h3><p>Файл по анкете пары собирает задание с драматургией церемонии и вашим стилем. Вставляете его в любую нейросеть — ГигаЧат, Алису, DeepSeek или ChatGPT, — а черновик возвращаете в тайминг и доводите под себя. Файл не пишет за ведущего, он помогает писать быстрее.</p></div>
         <div class="faq-item"><h3>Можно добавить свои конкурсы?</h3><p>Да. В «Библиотеке» добавляете, правите и скрываете интерактивы, создаёте свои рубрики.</p></div>
         <div class="faq-item"><h3>Можно поделиться с коллегой?</h3><p>Нужно! Только отправьте ссылку на сайт, а не свой файл: так коллега получит конструктор со своим именем, а не с вашим.</p></div>
     </div>
