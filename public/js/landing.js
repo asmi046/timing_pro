@@ -182,6 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
+
+                if (data.confirmation_url) {
+                    showMessage(data.message || 'Перенаправляем на оплату…', false);
+                    window.location.href = data.confirmation_url;
+                    return;
+                }
+
                 showMessage(data.message || 'Заявка отправлена!', false);
                 form.reset();
 

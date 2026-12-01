@@ -4,16 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Mail\LeadReceivedMail;
 use App\Models\Lead;
+use App\Services\YooKassaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class LeadController extends Controller
 {
     /**
-     * Принять заявку с лендинга: сохранить в базу и отправить уведомление на почту.
+     * Принять заявку с лендинга: сохранить в базу, отправить письмо,
+     * а при выбранной сумме поддержки создать платёж в ЮKassa.
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, YooKassaService $yooKassa): JsonResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -36,6 +40,32 @@ class LeadController extends Controller
         ]);
 
         Mail::to(config('notifications.lead_emails'))->send(new LeadReceivedMail($lead));
+
+        $amount = (int) $lead->support_amount;
+
+        if ($amount > 0 && config('yookassa.shop_id')) {
+            try {
+                $confirmationUrl = $yooKassa->createPayment($lead, $amount);
+
+                return response()->json([
+                    'message' => 'Заявка принята! Перенаправляем на страницу оплаты…',
+                    'confirmation_url' => $confirmationUrl,
+                ]);
+            } catch (Throwable $exception) {
+                Log::error('YooKassa: не удалось создать платёж', [
+                    'lead_id' => $lead->id,
+                    'exception' => $exception,
+                ]);
+
+                return response()->json([
+                    'message' => 'Не удалось создать платёж. Заявка сохранена — свяжемся с вами по почте.',
+                ], 502);
+            }
+        }
+
+        if ($amount > 0) {
+            Log::warning('YooKassa: заявка с поддержкой без настроенных ключей', ['lead_id' => $lead->id]);
+        }
 
         return response()->json([
             'message' => 'Заявка отправлена! Персональный файл придёт на почту в течение 24 часов.',

@@ -7,11 +7,12 @@
 **timing_pro** — веб-приложение на Laravel (Laravel 13, проверено: `Laravel Framework 13.40.0`) с установленным Laravel Boost. Основная страница — лендинг «Тайминг PRO» (перенесён из `promts/lending_html/` 2026-11-08). Форма заявки на лендинге работает: ajax-отправка на бэкенд, сохранение в БД и письмо на почту (2026-11-30).
 
 Текущее состояние:
-- Маршруты (`routes/web.php`): `GET /` → `view('home')` (именованный `home`); `POST /leads` → `LeadController@store` (именованный `leads.store`, приём заявки: валидация, запись в БД, письмо через `App\Mail\LeadReceivedMail` на адреса из `config('notifications.lead_emails')`); информационные страницы через `PageController` (`/contacts`, `/privacy`, `/consent`, `/payment-delivery`). Плюс команда `inspire` (`routes/console.php`).
+- Маршруты (`routes/web.php`): `GET /` → `view('home')` (именованный `home`); `POST /leads` → `LeadController@store` (именованный `leads.store`, приём заявки: валидация, запись в БД, письмо через `App\Mail\LeadReceivedMail` на адреса из `config('notifications.lead_emails')`; при сумме поддержки > 0 и настроенных ключах ЮKassa — создание платежа и возврат `confirmation_url` для редиректа); `POST /yookassa/webhook` → `YooKassaWebhookController@handle` (именованный `yookassa.webhook`, обновляет `payment_status` лида по уведомлениям ЮKassa; исключён из CSRF в `bootstrap/app.php`); страницы возврата с оплаты `GET /payment/success` и `GET /payment/fail` (`PaymentController`); информационные страницы через `PageController` (`/contacts`, `/privacy`, `/consent`, `/payment-delivery`). Плюс команда `inspire` (`routes/console.php`).
 - Модели: `App\Models\User` (стандартная) и `App\Models\Lead` (заявка с лендинга: name, email, phone, city, support_amount, а также необязательные строковые `payment_id`/`payment_status` — зарезервированы под интеграцию ЮKassa). Factory и seeder есть.
 - Миграции: стандартные — `users`, `cache`, `jobs`, плюс `create_leads_table` (`database/migrations/`).
 - Вьюхи: `resources/views/layouts/landing.blade.php` (шапка, подвал, meta csrf-token, подключение шрифтов/стилей/скрипта), `resources/views/home.blade.php` (секции лендинга), `resources/views/mail/lead-received.blade.php` (markdown-письмо о заявке), страницы `PageController` и компоненты шапки/подвала.
-- Лендинг подключен напрямую из `public/`, мимо Vite: стили `public/css/landing.css`, скрипт `public/js/landing.js` (интерактив формы: пилюли сумм поддержки с полем «Своя сумма» (по умолчанию 100), выбор файла, JS-валидация с подсветкой полей классом `is-invalid`, ajax-отправка на `POST /leads` с заголовком `X-CSRF-TOKEN` из meta-тега), изображения в `public/images/landing/` (hero.jpg, ceremony.jpg, author.jpg). Шрифты Prata / Cormorant Garamond / Montserrat — с Google Fonts.
+- Лендинг подключен напрямую из `public/`, мимо Vite: стили `public/css/landing.css`, скрипт `public/js/landing.js` (интерактив формы: пилюли сумм поддержки с полем «Своя сумма» (по умолчанию 100), выбор файла, JS-валидация с подсветкой полей классом `is-invalid`, ajax-отправка на `POST /leads` с заголовком `X-CSRF-TOKEN` из meta-тега; при `confirmation_url` в ответе — редирект на страницу оплаты ЮKassa), изображения в `public/images/landing/` (hero.jpg, ceremony.jpg, author.jpg). Шрифты Prata / Cormorant Garamond / Montserrat — с Google Fonts.
+- ЮKassa (интеграция 2026-12-01): официальный SDK `yoomoney/yookassa-sdk-php`. Конфиг `config/yookassa.php`, ключи в `.env` (`YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, пустые в репозитории), логика — `App\Services\YooKassaService`. Поля `payment_id`/`payment_status` модели Lead зарезервированы под платежи.
 - Папка `promts/` (с опечаткой в названии, не `prompts/`) в git не закоммичена (`?? promts/` в `git status`) — при коммитах учитывать это явно. Внутри: `start_lending` (задание) и `lending_html/` (исходный референс-макет; React-рантайм `support.js` и `vendor/` — рендерер макета, в приложение не переносился).
 
 ## Технологический стек
@@ -51,7 +52,7 @@ php artisan serve     # только PHP-сервер
 - Запуск: `composer test` (чистит конфиг и запускает `php artisan test`) или `php artisan test --compact`; можно узко: `php artisan test --filter=testName` или по пути к файлу. Прямой вызов раннера — `vendor/bin/pest`.
 - Окружение тестов (`phpunit.xml`): `APP_ENV=testing`, БД — SQLite **in-memory** (`DB_DATABASE=:memory:`), кеш/сессии — `array`, очереди — `sync`, `BCRYPT_ROUNDS=4`. В `tests/Pest.php` `RefreshDatabase` сейчас закомментирован — включать, когда тесты начнут работать с БД.
 - Тесты не удалять без одобрения пользователя — они часть приложения.
-- Проверено: `php artisan test` — 9 тестов проходят (33 assertions), включая `tests/Feature/LeadSubmissionTest.php` (приём заявки, валидация, письмо).
+- Проверено: `php artisan test` — 14 тестов проходят (46 assertions), включая `tests/Feature/LeadSubmissionTest.php` (приём заявки, валидация, письмо) и `tests/Feature/YooKassaTest.php` (создание платежа, редирект, webhook-статусы).
 
 ## Стили кода
 
@@ -69,12 +70,13 @@ php artisan serve     # только PHP-сервер
 
 ```
 app/
-  Http/Controllers/   # базовый Controller.php, PageController, LeadController
+  Http/Controllers/   # базовый Controller.php, PageController, LeadController, PaymentController, YooKassaWebhookController
   Mail/               # LeadReceivedMail
   Models/             # User.php, Lead.php
+  Services/           # YooKassaService (создание платежей, разбор webhook)
   Providers/          # AppServiceProvider
 bootstrap/            # app.php, providers.php
-config/               # только стандартные конфиги (app, auth, cache, database, ...)
+config/               # стандартные + company, notifications (адреса оповещений), yookassa
 database/
   migrations/         # users, cache, jobs, leads
   seeders/ factories/ # DatabaseSeeder, UserFactory, LeadSeeder, LeadFactory
