@@ -31,6 +31,25 @@ class YooKassaService
                 'capture' => true,
                 'description' => "Поддержка автора — заявка #{$lead->id} ({$lead->name})",
                 'metadata' => ['lead_id' => $lead->id],
+                'receipt' => [
+                    'customer' => [
+                        'email' => $lead->email,
+                    ],
+                    'tax_system_code' => config('yookassa.receipt_tax_system'),
+                    'items' => [
+                        [
+                            'description' => 'Поддержка автора — Тайминг PRO',
+                            'quantity' => '1.00',
+                            'amount' => [
+                                'value' => number_format($amount, 2, '.', ''),
+                                'currency' => 'RUB',
+                            ],
+                            'vat_code' => config('yookassa.receipt_vat_code'),
+                            'payment_subject' => 'another',
+                            'payment_mode' => 'full_payment',
+                        ],
+                    ],
+                ],
             ],
             (string) $lead->id,
         );
