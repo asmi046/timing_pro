@@ -12,5 +12,6 @@ return [
     'lead_emails' => [
         'potapovvv661@gmail.com',
         'asmi046@gmail.com',
+        'asmi-work046@gmail.com',
     ],
 ];
